@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import DownloadButton from './DownloadButton'
 import Reveal, { EASE } from './Reveal'
-import { APP, PLAY_PATH } from '../config'
+import { APP, PLAY_PATH, AR_PATH } from '../config'
 import PlayQR from './PlayQR'
 
 // Esto sí es una secuencia: por eso los pasos van numerados.
@@ -61,13 +61,30 @@ export default function Install() {
         </div>
 
         <div className="lg:col-span-7">
-        <div className="mb-10 flex flex-col gap-6 rounded-2xl border border-line bg-white p-6 sm:flex-row sm:items-center">
-          <PlayQR />
-          <div>
-            <h3 className="font-display text-xl font-semibold">Versión de navegador</h3>
-            <a href={PLAY_PATH} className="mt-4 inline-flex items-center rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper hover:bg-blue">
-              Abrir versión web
-            </a>
+        <div className="mb-10 grid gap-4">
+          <div className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-6 sm:flex-row sm:items-center">
+            <PlayQR />
+            <div>
+              <h3 className="font-display text-xl font-semibold">Versión de navegador</h3>
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-slate">
+                El simulador del campo solar, directo en el navegador del celular o de la computadora.
+              </p>
+              <a href={PLAY_PATH} className="mt-4 inline-flex items-center rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper hover:bg-blue">
+                Abrir versión web
+              </a>
+            </div>
+          </div>
+          <div className="flex flex-col gap-6 rounded-2xl border border-line bg-white p-6 sm:flex-row sm:items-center">
+            <PlayQR path={AR_PATH} alt="Código QR para abrir la versión de realidad aumentada" />
+            <div>
+              <h3 className="font-display text-xl font-semibold">Realidad aumentada</h3>
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-slate">
+                Apunta la cámara al logo de Sol Para Todos y el panel solar aparece en 3D sobre la imagen. También puedes verlo en 3D sin cámara.
+              </p>
+              <a href={AR_PATH} className="mt-4 inline-flex items-center rounded-full bg-ink px-5 py-3 text-sm font-semibold text-paper hover:bg-blue">
+                Abrir versión AR
+              </a>
+            </div>
           </div>
         </div>
         <ol>

@@ -1,0 +1,7 @@
+Copia el contenido de esta carpeta ENCIMA de tu repo SolParaTodos (acepta reemplazar):
+  public/ar/                      -> juego AR nuevo (se abre en /ar/)
+  src/config.js                   -> agrega AR_PATH
+  src/components/PlayQR.jsx       -> QR acepta otra ruta
+  src/components/Install.jsx      -> tarjeta "Realidad aumentada" junto a "Versión de navegador"
+Luego: git add . && git commit -m "Agrega juego AR en /ar" && git push
+Vercel lo despliega solo. La cámara funciona porque Vercel usa HTTPS.

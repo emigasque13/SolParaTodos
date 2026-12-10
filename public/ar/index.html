@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sol Para Todos · AR web</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Realidad aumentada en el navegador: apunta la cámara al logo de Sol Para Todos y aparece el panel solar en 3D.">
+<style>
+  :root{--bg:#0E1A2F;--card:#16233D;--line:#24344F;--gold:#E5A93C;--text:#F1F5F9;--muted:#B8C4D6}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+  #ar{position:fixed;inset:0}
+  #ar video,#ar canvas{position:absolute;left:0;top:0}
+  .top{position:fixed;left:0;right:0;top:0;padding:max(12px,env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px;background:linear-gradient(#0E1A2Fcc,#0E1A2F00);z-index:5;pointer-events:none}
+  .top b{font-size:17px}.top b span{color:var(--gold)}
+  .bottom{position:fixed;left:0;right:0;bottom:0;padding:12px 16px max(16px,env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;gap:10px;align-items:center}
+  .hint{background:#0E1A2Fe6;border:1px solid var(--line);border-radius:16px;padding:12px 16px;max-width:520px;text-align:center;font-size:16px;line-height:1.4}
+  .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  button,.btn{font:inherit;font-size:15px;font-weight:600;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
+  button.primary{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .size{display:flex;align-items:center;gap:8px;background:#0E1A2Fe6;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+  .size input{width:140px;accent-color:var(--gold)}
+  .screen{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+  .screen h1{margin:0;font-size:clamp(26px,6vw,40px)}
+  .screen h1 span{color:var(--gold)}
+  .screen p{margin:0;max-width:520px;color:var(--muted);font-size:17px;line-height:1.45}
+  .logo{width:min(46vw,200px);height:auto;border-radius:20px;background:#fff}
+  .hidden{display:none!important}
+  #viewer{position:fixed;inset:0;z-index:8;background:radial-gradient(circle at 50% 30%,#1b2d4d,#0E1A2F)}
+  #viewer canvas{display:block;width:100%;height:100%}
+  #msg{color:#ffd9a0}
+</style>
+</head>
+<body>
+<div id="ar"></div>
+
+<div class="top"><b>Sol Para <span>Todos</span> · AR</b></div>
+
+<div class="screen" id="start">
+  <img class="logo" src="assets/logo.jpg" alt="Logo de Sol Para Todos: sol y panel solar sobre un arco verde">
+  <h1>Sol Para <span>Todos</span> en AR</h1>
+  <p>Activa la cámara y apúntala al logo de arriba, impreso o en otra pantalla. El panel solar aparecerá sobre la imagen.</p>
+  <div class="row">
+    <button class="primary" id="go">Abrir cámara</button>
+    <button id="go3d">Ver en 3D sin cámara</button>
+  </div>
+  <p id="msg" role="status"></p>
+</div>
+
+<div class="bottom hidden" id="ui">
+  <div class="hint" id="hint">Apunta la cámara al logo de Sol Para Todos.</div>
+  <div class="row">
+    <label class="size">Tamaño <input id="size" type="range" min="0.5" max="2" step="0.05" value="1" aria-label="Tamaño del panel"></label>
+    <button id="logoBtn">Ver logo</button>
+    <button id="view3d">Ver en 3D</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="logoScreen">
+  <img class="logo" style="width:min(80vw,420px)" src="assets/logo.jpg" alt="Logo de Sol Para Todos">
+  <p>Muestra este logo a la cámara de otro dispositivo, o impórtalo.</p>
+  <button class="primary" id="closeLogo">Volver</button>
+</div>
+
+<div id="viewer" class="hidden"></div>
+<div class="bottom hidden" id="ui3d" style="z-index:9">
+  <div class="hint">Arrastra para girar, pellizca o usa la rueda para acercar.</div>
+  <div class="row"><button class="primary" id="close3d">Cerrar vista 3D</button></div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/"}}
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

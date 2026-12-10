@@ -10,6 +10,9 @@ export const APK_FILENAME = 'SolParaTodos.apk'
 // Versión web (WebGL) del simulador: vive en public/jugar y se abre en /jugar, aparte de la landing.
 export const PLAY_PATH = '/jugar/'
 
+// Versión web con realidad aumentada (cámara): vive en public/ar y se abre en /ar.
+export const AR_PATH = '/ar/'
+
 // Enlaces del footer (créditos)
 export const REPO_URL = 'https://github.com/emigasque13/Proyecto_SolParaTodos_Gasque'
 export const GUIDE_URL = '#guia' // la guía vive en esta misma página
